@@ -5,6 +5,8 @@ const CLI_RUNTIME_EXTERNAL_PREFIXES = [
   "@cursor/sdk",
   // Playwright reads package.json and browsers.json beside its runtime modules.
   "playwright-core",
+  "@unit-mesh/treesitter-artifacts",
+  "web-tree-sitter",
   "node-pty",
   "ffi-rs",
   "@yuuang/",

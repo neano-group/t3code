@@ -83,8 +83,10 @@ describe("RPC authorization scopes", () => {
     }
   });
 
-  it("lets file readers see a task folder and takes source control to add a repository to it", () => {
-    expect(requiredScopeForRpcMethod(WS_METHODS.workspaceTaskFolder)).toBe(AuthFilesystemReadScope);
+  it("lets file readers inspect the workspace and takes source control to add a repository to it", () => {
+    for (const method of [WS_METHODS.workspaceTaskFolder, WS_METHODS.codeMap]) {
+      expect(requiredScopeForRpcMethod(method)).toBe(AuthFilesystemReadScope);
+    }
     expect(requiredScopeForRpcMethod(WS_METHODS.workspaceAddTaskFolderRepository)).toBe(
       AuthSourceControlWriteScope,
     );

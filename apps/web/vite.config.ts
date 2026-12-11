@@ -343,6 +343,7 @@ export default defineConfig(({ command }) => {
         "@clerk/react/internal",
         "@pierre/diffs",
         "@pierre/diffs/edit",
+        "elkjs/lib/elk-api.js",
         "@pierre/diffs/react",
         "@pierre/diffs/worker/worker.js",
         "effect/Array",

@@ -72,6 +72,7 @@
         "@effect/platform-node-shared",
         "@t3tools/web",
         "@napi-rs/keyring",
+        "@unit-mesh/treesitter-artifacts",
         "ffi-rs",
         "transcribe-cpp",
       ],

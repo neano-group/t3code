@@ -12460,5 +12460,19 @@
   "b7df38b7d8792d78": "Ouvrir le guide",
   "9e91e9a77b664e4e": "Impossible de démarrer un guide de revue",
   "d8aaf932f90429c4": "Placer cette commande en tête de la file d’attente ({shortcut})",
-  "425ab15036aec8a4": "Placer cette commande en tête de la file d’attente"
+  "425ab15036aec8a4": "Placer cette commande en tête de la file d’attente",
+  "735a3c9fafefbe37": "Carte du code",
+  "a308ba9e44d781a0": "Aucun code correspondant.",
+  "2e8ab641561cb6f3": "Disposition de la carte du code…",
+  "01b78c0d3ed8a47b": "Impossible de disposer la carte du code.",
+  "809ec0e86f504393": "Module",
+  "d3264cfb310b4030": "Type",
+  "8b6fd7b150a57cf4": "Fonction",
+  "5c5f8e0ea1f50df2": "Supprimé",
+  "fa71f2418472adec": "Modifié dans le fil",
+  "7e5ab000abeae869": "Tous les modules",
+  "9ae5f909b4b3f20c": "Filtrer les modules ou les symboles",
+  "8b4bb1edd9253dda": "Afficher les symboles",
+  "9867652d2747fb5b": "Indexation du code de l’espace de travail…",
+  "53fb773796cb54c5": "Seule une partie de la carte du code est affichée."
 }

@@ -12467,5 +12467,19 @@
   "b7df38b7d8792d78": "Öppna guiden",
   "9e91e9a77b664e4e": "Kunde inte starta en granskningsguide",
   "d8aaf932f90429c4": "Flytta det här kommandot först i kön ({shortcut})",
-  "425ab15036aec8a4": "Flytta det här kommandot först i kön"
+  "425ab15036aec8a4": "Flytta det här kommandot först i kön",
+  "735a3c9fafefbe37": "Kodkarta",
+  "a308ba9e44d781a0": "Ingen matchande kod.",
+  "2e8ab641561cb6f3": "Placerar noder på kodkartan…",
+  "01b78c0d3ed8a47b": "Det gick inte att placera noderna på kodkartan.",
+  "809ec0e86f504393": "Modul",
+  "d3264cfb310b4030": "Typ",
+  "8b6fd7b150a57cf4": "Funktion",
+  "5c5f8e0ea1f50df2": "Borttagen",
+  "fa71f2418472adec": "Ändrad i tråden",
+  "7e5ab000abeae869": "Alla moduler",
+  "9ae5f909b4b3f20c": "Filtrera moduler eller symboler",
+  "8b4bb1edd9253dda": "Visa symboler",
+  "9867652d2747fb5b": "Indexerar arbetsytans kod…",
+  "53fb773796cb54c5": "Bara en del av kodkartan visas."
 }

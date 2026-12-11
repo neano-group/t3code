@@ -33,6 +33,7 @@ const PreviewPanel = lazy(() =>
   import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
 );
 const DiffPanel = lazy(() => import("../DiffPanel"));
+const CodeMapPanel = lazy(() => import("../codeMap/CodeMapPanel"));
 const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
@@ -248,6 +249,18 @@ export function RightPanelSurfaceContent(props: {
               props.onCloseSurface(surface);
               useRightPanelStore.getState().show(threadRef);
             }}
+          />
+        </Suspense>
+      );
+    case "map":
+      if (!visible || !props.files.workspaceRoot) return null;
+      return (
+        <Suspense fallback={null}>
+          <CodeMapPanel
+            key={JSON.stringify([scopedThreadKey(threadRef), props.files.workspaceRoot])}
+            cwd={props.files.workspaceRoot}
+            threadRef={threadRef}
+            workspaceMutationId={props.workspaceMutationId}
           />
         </Suspense>
       );
