@@ -155,3 +155,7 @@ Read the matching doc before changing code in that area; code review enforces th
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
+
+## Optional Neano workflow
+
+- Optional, off by default: say "use brief + done" for one task, or add `Brief + done: enabled` below this block for the project. Follow [brief + done](https://github.com/neano-group/dev-rules/blob/main/devrules/core/brief-and-done.md): reuse project context, state a short "Done when", and finish with Changed / Evidence / Open. This adds no CI, tests, proof steps, or approval gate; report skipped checks honestly. Existing validation and merge requirements still apply.
