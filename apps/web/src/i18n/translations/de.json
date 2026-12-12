@@ -12460,5 +12460,19 @@
   "b7df38b7d8792d78": "Leitfaden öffnen",
   "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden",
   "d8aaf932f90429c4": "Diesen Befehl an den Anfang der Warteschlange verschieben ({shortcut})",
-  "425ab15036aec8a4": "Diesen Befehl an den Anfang der Warteschlange verschieben"
+  "425ab15036aec8a4": "Diesen Befehl an den Anfang der Warteschlange verschieben",
+  "735a3c9fafefbe37": "Codekarte",
+  "a308ba9e44d781a0": "Kein passender Code.",
+  "2e8ab641561cb6f3": "Codekarte wird angeordnet…",
+  "01b78c0d3ed8a47b": "Die Codekarte konnte nicht angeordnet werden.",
+  "809ec0e86f504393": "Modul",
+  "d3264cfb310b4030": "Typ",
+  "8b6fd7b150a57cf4": "Funktion",
+  "5c5f8e0ea1f50df2": "Gelöscht",
+  "fa71f2418472adec": "Im Thread geändert",
+  "7e5ab000abeae869": "Alle Module",
+  "9ae5f909b4b3f20c": "Module oder Symbole filtern",
+  "8b4bb1edd9253dda": "Symbole anzeigen",
+  "9867652d2747fb5b": "Workspace-Code wird indiziert…",
+  "53fb773796cb54c5": "Die Codekarte wird nur teilweise angezeigt."
 }

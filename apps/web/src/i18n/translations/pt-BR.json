@@ -12460,5 +12460,19 @@
   "b7df38b7d8792d78": "Abrir guia",
   "9e91e9a77b664e4e": "Não foi possível iniciar um guia de revisão",
   "d8aaf932f90429c4": "Mover este comando para o início da fila ({shortcut})",
-  "425ab15036aec8a4": "Mover este comando para o início da fila"
+  "425ab15036aec8a4": "Mover este comando para o início da fila",
+  "735a3c9fafefbe37": "Mapa de código",
+  "a308ba9e44d781a0": "Nenhum código correspondente.",
+  "2e8ab641561cb6f3": "Organizando o mapa de código…",
+  "01b78c0d3ed8a47b": "Não foi possível organizar o mapa de código.",
+  "809ec0e86f504393": "Módulo",
+  "d3264cfb310b4030": "Tipo",
+  "8b6fd7b150a57cf4": "Função",
+  "5c5f8e0ea1f50df2": "Excluído",
+  "fa71f2418472adec": "Alterado na conversa",
+  "7e5ab000abeae869": "Todos os módulos",
+  "9ae5f909b4b3f20c": "Filtrar módulos ou símbolos",
+  "8b4bb1edd9253dda": "Mostrar símbolos",
+  "9867652d2747fb5b": "Indexando o código do espaço de trabalho…",
+  "53fb773796cb54c5": "Apenas parte do mapa de código é exibida."
 }

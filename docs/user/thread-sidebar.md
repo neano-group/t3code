@@ -302,6 +302,18 @@ To choose what the thread details card shows, right-click the card or open
 shortcuts, such as Open in editor and project scripts. **Reset to default** brings
 back the standard rows.
 
+## See how project code fits together
+
+On web and desktop, open the right panel and choose **Code map** from **+**.
+Filter by module path or symbol name. Select a module and choose **Show symbols**
+to see its types, functions, and direct call links. Double-click a module or
+symbol to open its source file. You can also focus a node and press Enter.
+
+The map highlights files changed in the thread’s checkpoint diff. Use **Refresh**
+after editing files outside the thread. The index covers TypeScript, JavaScript,
+Kotlin, Swift, Rust, and Python. Call links come from source syntax, so dynamic
+calls and some cross-file calls do not appear.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, a subagent, a side chat, and a

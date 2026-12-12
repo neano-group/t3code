@@ -257,6 +257,15 @@
   ],
   "packageOverrides": [
     {
+      "name": "@unit-mesh/treesitter-artifacts",
+      "version": "1.7.7",
+      "sourceUrl": "https://github.com/unit-mesh/treesitter-artifacts/tree/c481467e9efa7f7b5dbd6b1b946e2143ae864ea4",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Unit Mesh authors"]
+      }
+    },
+    {
       "name": "entities",
       "version": "8.1.0",
       "license": "BSD-2-Clause",

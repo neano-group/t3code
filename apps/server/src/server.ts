@@ -135,6 +135,7 @@ import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
 import * as ProjectFaviconResolver from "./project/ProjectFaviconResolver.ts";
 import * as T3ProjectFileLoader from "./project/T3ProjectFileLoader.ts";
 import * as RepositoryIdentityResolver from "./project/RepositoryIdentityResolver.ts";
+import * as CodeMap from "./codeMap/CodeMap.ts";
 import * as WorkspaceEntries from "./workspace/WorkspaceEntries.ts";
 import * as WorkspaceFolders from "./workspace/WorkspaceFolders.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
@@ -564,6 +565,11 @@ const layerWorkspaceFileSystem = WorkspaceFileSystem.layer.pipe(
 const layerWorkspace = Layer.mergeAll(
   WorkspacePaths.layer,
   layerWorkspaceEntries,
+  CodeMap.layer.pipe(
+    Layer.provide(layerWorkspaceEntries),
+    Layer.provide(WorkspacePaths.layer),
+    Layer.provide(VcsProcess.layer),
+  ),
   layerWorkspaceFileSystem,
   WorkspaceFolders.layer.pipe(
     Layer.provide(Layer.merge(ProjectStore.layer, TaskFolderStore.layer)),
