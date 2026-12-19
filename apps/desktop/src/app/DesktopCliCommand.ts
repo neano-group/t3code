@@ -26,6 +26,7 @@ import {
   type WslCliCommandAction,
 } from "../wsl/wslCliCommand.ts";
 import * as DesktopCliShim from "./DesktopCliShim.ts";
+import { isCodeAtlasPreview } from "./CodeAtlasPreview.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import { makeComponentLogger } from "./DesktopObservability.ts";
 
@@ -721,7 +722,12 @@ export const make = Effect.gen(function* () {
 
   const installOnFirstLaunch: DesktopCliCommand["Service"]["installOnFirstLaunch"] = Effect.gen(
     function* () {
-      if (!environment.isPackaged || (yield* exists(firstLaunchMarker))) return;
+      if (
+        !environment.isPackaged ||
+        isCodeAtlasPreview(environment.appVersion) ||
+        (yield* exists(firstLaunchMarker))
+      )
+        return;
       // Mark first so a failed or removed install is never retried behind the user's back.
       yield* fs.writeFileString(firstLaunchMarker, "");
       if (!freshInstall) {

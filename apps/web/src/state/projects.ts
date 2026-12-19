@@ -65,6 +65,12 @@ export function useProjectIconFallbacks(
 export const projectEnvironment = createProjectEnvironmentAtoms(connectionAtomRuntime, {
   projectAtom: environmentProjects.projectAtom,
 });
+export const projectCodeMap = createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
+  label: "environment-data:projects:code-map",
+  tag: WS_METHODS.codeMap,
+  staleTimeMs: 0,
+  idleTtlMs: 60_000,
+});
 export const projectContentSearch = createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {
   label: "environment-data:projects:search-contents",
   tag: WS_METHODS.projectsSearchContents,

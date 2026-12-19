@@ -1,0 +1,2 @@
+[mac]
+run = "npm exec --yes --package=pnpm@12.26.0 -- sh scripts/install-code-atlas-mac.sh"

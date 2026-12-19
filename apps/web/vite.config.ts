@@ -454,6 +454,7 @@ export default defineConfig(({ command, mode }) => {
         "@clerk/react/internal",
         "@pierre/diffs",
         "@pierre/diffs/edit",
+        "elkjs/lib/elk-api.js",
         "@pierre/diffs/react",
         "@pierre/diffs/worker/worker.js",
         "@t3tools/client-runtime > @zip.js/zip.js/index-native.cjs",

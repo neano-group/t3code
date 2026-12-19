@@ -1,3 +1,4 @@
+import { useDiffPanelStore } from "../../diffPanelStore";
 import { useGT } from "gt-react";
 import type {
   EditorId,
@@ -44,6 +45,7 @@ const PreviewPanel = lazy(() =>
   import("../preview/PreviewPanel").then((module) => ({ default: module.PreviewPanel })),
 );
 const DiffPanel = lazy(() => import("../DiffPanel"));
+const CodeMapPanel = lazy(() => import("../codeMap/CodeMapPanel"));
 const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
@@ -99,6 +101,7 @@ interface RightPanelSurfaceContentProps {
     annotation: PreviewAnnotationPayload,
     image: ComposerImageAttachment | null,
   ) => void;
+  readonly onExplainCode: ((prompt: string) => void) | undefined;
   readonly onCloseSurface: (surface: RightPanelSurface) => void;
   readonly terminal: RightPanelTerminalProps;
   readonly pullRequest: RightPanelPullRequestProps;
@@ -450,6 +453,23 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
             onDismissSetup={() => {
               props.onCloseSurface(surface);
               useRightPanelStore.getState().show(threadRef);
+            }}
+          />
+        </Suspense>
+      );
+    case "map":
+      if (!visible || !props.files.workspaceRoot) return null;
+      return (
+        <Suspense fallback={null}>
+          <CodeMapPanel
+            key={JSON.stringify([scopedThreadKey(threadRef), props.files.workspaceRoot])}
+            cwd={props.files.workspaceRoot}
+            threadRef={threadRef}
+            workspaceMutationId={props.workspaceMutationId}
+            onExplain={props.onExplainCode}
+            onOpenDiff={(runId, path) => {
+              useDiffPanelStore.getState().selectTurn(threadRef, runId, path);
+              useRightPanelStore.getState().open(threadRef, "diff");
             }}
           />
         </Suspense>

@@ -125,6 +125,29 @@ An agent can also designate a PR for review when it launches a dedicated thread.
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
 - **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show or hide rows. [Git actions](./source-control.md#show-git-actions) is hidden by default on web and desktop.
 
+## See how project code fits together
+
+On web and desktop, open the right panel and choose **Code map** from **+**.
+Filter by module path or symbol name. Select a module and choose **Show symbols**
+to see its types, functions, and direct call links. Double-click a module or
+symbol to open its source file. Use Space to select a focused node and Enter to open its file.
+
+Drag the background to pan. Pinch or use the zoom controls to change scale.
+**Fit to view** shows the whole diagram. Hover over a node to trace its arrows.
+Dashed lines show containment. Solid arrows show imports and calls. Select
+**Focus connections** to isolate a node and its immediate neighbors. Use
+**Changes** to filter the overview to files changed in this thread.
+
+Select a node to inspect what it contains, what calls it, and what it depends
+on. Open a linked file or jump to the latest recorded turn diff for that file.
+**Explain in chat** adds a prompt to your draft. Review it and send it to ask
+your current agent for a walkthrough with links to source lines.
+
+The map highlights files changed in the thread’s checkpoint diff. Use **Refresh**
+after editing files outside the thread. The index covers TypeScript, JavaScript,
+Kotlin, Swift, Rust, and Python. Call links come from source syntax, so dynamic
+calls and some cross-file calls do not appear.
+
 ## Open a thread beside the one you are in
 
 On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.

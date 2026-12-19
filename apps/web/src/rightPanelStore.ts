@@ -21,6 +21,7 @@ import type { ChatFileAttachment } from "./types";
 
 const RIGHT_PANEL_KINDS = [
   "diff",
+  "map",
   "files",
   "file",
   "preview",
@@ -60,6 +61,7 @@ export type RightPanelSurface =
       splitDirection?: "horizontal" | "vertical";
     }
   | { id: "diff"; kind: "diff" }
+  | { id: "map"; kind: "map" }
   | {
       id: "files";
       kind: "files";
@@ -355,6 +357,8 @@ const singletonSurface = (
   switch (kind) {
     case "diff":
       return { id: "diff", kind };
+    case "map":
+      return { id: "map", kind };
     case "files":
       return { id: "files", kind };
     case "pull-requests":
@@ -1623,6 +1627,7 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
         const next = automaticUpdate(state, scopedThreadKey(ref), (current) => {
           const surfaces = current.surfaces.filter(
             (surface) =>
+              surface.kind !== "map" &&
               surface.kind !== "files" &&
               (surface.kind !== "file" || surface.attachment !== undefined),
           );

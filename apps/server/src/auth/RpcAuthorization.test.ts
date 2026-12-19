@@ -42,6 +42,10 @@ import {
 import * as RpcAuthorization from "./RpcAuthorization.ts";
 
 describe("RPC authorization scopes", () => {
+  it("requires file read access for the code map", () => {
+    expect(requiredScopeForRpcMethod(WS_METHODS.codeMap)).toBe(AuthFilesystemReadScope);
+  });
+
   it("declares exactly one scope for every RPC in the server group", () => {
     expect(new Set(Object.keys(RPC_REQUIRED_SCOPES))).toEqual(new Set(WsRpcGroup.requests.keys()));
   });
