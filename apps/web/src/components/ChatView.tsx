@@ -1973,6 +1973,21 @@ export default function ChatView(props: ChatViewProps) {
     scheduleComposerFocusStable();
   };
   const insertArtifactTemplateStable = useStableCallback(insertArtifactTemplate);
+  const draftCodeExplanation = useStableCallback((prompt: string) => {
+    if (!canOperateThread || !activeThreadRef) return;
+    const composer = composerRef.current;
+    const draft = composer?.getSendContext().prompt;
+    if (!composer?.insertTextAtEnd(draft?.trim() ? `\n\n${prompt}` : prompt)) {
+      toastManager.add({
+        type: "error",
+        title: gt("Unable to add to chat"),
+        description: gt("The composer is busy; try again once it is ready."),
+      });
+      return;
+    }
+    useRightPanelStore.getState().setMaximized(activeThreadRef, false);
+    scheduleComposerFocusStable();
+  });
   const sendAppMessage = async (text: string) => {
     if (!isServerThread || activeThreadId === null) {
       throw new Error(gt("Messages from apps need a started thread."));
@@ -3385,6 +3400,8 @@ export default function ChatView(props: ChatViewProps) {
       onSendAnnotation={sendPreviewAnnotationStable}
       onCloseSurface={closeRightPanelSurface}
       sideChatParentPanel={sideChatParentPanel}
+      onExplainCode={canOperateThread ? draftCodeExplanation : undefined}
+      onOpenTurnDiff={onOpenTurnDiffStable}
       terminal={{
         launchContext: activeTerminalLaunchContext ?? null,
         keybindings,

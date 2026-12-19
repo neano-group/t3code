@@ -6,6 +6,7 @@ import type {
   PreviewAnnotationPayload,
   ProjectId,
   ResolvedKeybindingsConfig,
+  RunId,
   ScopedThreadRef,
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
@@ -81,6 +82,8 @@ export function RightPanelSurfaceContent(props: {
     annotation: PreviewAnnotationPayload,
     image: ComposerImageAttachment | null,
   ) => void;
+  readonly onExplainCode: ((prompt: string) => void) | undefined;
+  readonly onOpenTurnDiff: (runId: RunId, path: string) => void;
   readonly onCloseSurface: (surface: RightPanelSurface) => void;
   readonly terminal: RightPanelTerminalProps;
   readonly pullRequest: RightPanelPullRequestProps;
@@ -261,6 +264,8 @@ export function RightPanelSurfaceContent(props: {
             cwd={props.files.workspaceRoot}
             threadRef={threadRef}
             workspaceMutationId={props.workspaceMutationId}
+            onExplain={props.onExplainCode}
+            onOpenDiff={props.onOpenTurnDiff}
           />
         </Suspense>
       );
